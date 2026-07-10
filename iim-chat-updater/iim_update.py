@@ -52,7 +52,7 @@ except ImportError:
 JST_BASE   = 'https://asia-web.jsterp.com'
 JST_DOMAIN = 'jsterp.com'
 CDP_PORT   = 9222
-WORKSPACE  = Path(r'C:\Users\supak\OneDrive\Desktop\Lead Mangagement')
+WORKSPACE  = Path(__file__).parent / 'output'
 CHECKPOINT = WORKSPACE / 'iim_checkpoint.json'
 
 HEADERS = {
@@ -461,7 +461,8 @@ def fetch_page(sess, page: int, limit: int = 100) -> tuple[list, int]:
                   json={'page': page, 'limit': limit,
                         'status': '', 'channel': '', 'search': ''})
     if r.status_code == 401:
-        print('\n[ERROR] 401 — session หมดอายุ กรุณาล็อกอิน JST แล้วรันใหม่')
+        print('\n[ERROR] 401 — session หมดอายุ กำลัง login ใหม่อัตโนมัติ...')
+        login_via_cdp()
         sys.exit(1)
     r.raise_for_status()
     d   = r.json()
