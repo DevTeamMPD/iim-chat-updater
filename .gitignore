@@ -1,0 +1,12 @@
+# Secrets — JST credentials live here, never commit
+.env
+**/.env
+
+# Browser profile used for the headless CDP session (large, machine-specific)
+chrome-profile/
+**/chrome-profile/
+
+# Generated run artifacts
+**/output/
+**/logs/
+*.lock
